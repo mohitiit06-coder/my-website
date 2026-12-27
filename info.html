@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Information</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2 id="title">Information</h2>
+    <p id="details">Details will appear here.</p>
+    <a href="dashboard.html" class="back-btn">Go Back</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get("page");
+
+    if (page === "profile") {
+      document.getElementById("title").innerText = "User Profile";
+      document.getElementById("details").innerText = "Welcome! Here is your profile information.";
+    } else if (page === "files") {
+      document.getElementById("title").innerText = "My Files";
+      document.getElementById("details").innerText = "Here are all your saved documents.";
+    } else if (page === "help") {
+      document.getElementById("title").innerText = "Help & Support";
+      document.getElementById("details").innerText = "Contact support or read FAQs here.";
+    }
+  </script>
+</body>
+</html>
